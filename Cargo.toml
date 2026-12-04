@@ -1,0 +1,7 @@
+[workspace]
+members = ["apps/packshelf", "apps/blocklens"]
+resolver = "3"
+
+[profile.release]
+strip = true
+lto = "thin"

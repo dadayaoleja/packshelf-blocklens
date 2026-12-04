@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackShelf · Ресурспаки Minecraft</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="zip.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="three.js"></script>
+<script defer src="model-viewer.js"></script>
+<script defer src="texture-edits.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><strong>PackShelf</strong><small>Minecraft Java</small></div></div>
+  <div class="top-actions">
+    <button id="import" class="primary">Импорт ZIP</button>
+  </div>
+  <input id="upload" type="file" accept=".zip" multiple hidden>
+  <input id="vanillaJar" type="file" accept=".jar,.zip" hidden>
+</header>
+<div class="workspace">
+  <aside class="shelf" aria-label="Библиотека">
+    <div class="shelf-head"><h2>Библиотека</h2><span id="packCount" class="pill"></span></div>
+    <input id="packSearch" class="search" type="search" placeholder="Поиск по пакам…" aria-label="Поиск по пакам">
+    <div id="packList" class="pack-list"></div>
+  </aside>
+  <main>
+    <section class="pack-head">
+      <img id="cover" alt="" hidden>
+      <div class="pack-title"><h1><span id="emptyPackTitle">Библиотека ресурспаков</span><button id="name" class="pack-name" title="Переименовать пак" hidden></button></h1>
+        <form id="packEditor" class="inline-editor" hidden>
+          <input id="packName" class="search" aria-label="Название пака" maxlength="160" required>
+          <button type="submit">Сохранить</button><button id="cancelPackName" type="button" aria-label="Отменить переименование">✕</button>
+        </form><p id="description"></p><div id="meta" class="meta"></div></div>
+      <button id="download" hidden>↓ Скачать ZIP</button>
+    </section>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div class="toolbar" id="toolbar" hidden>
+      <div id="tabs" class="tabs" aria-label="Категория файлов"></div>
+      <div class="filters">
+        <input id="fileSearch" class="search" type="search" placeholder="Имя или путь файла…" aria-label="Поиск по файлам">
+        <select id="namespace" aria-label="Пространство имён"></select>
+        <button id="renameTextures">Переименовать текстуры</button><span id="resultCount"></span>
+      </div>
+    </div>
+    <div id="gallery" class="gallery"></div>
+    <div id="pages" class="pages" hidden><button id="previous">← Назад</button><span id="pageInfo"></span><button id="next">Дальше →</button></div>
+  </main>
+</div>
+<dialog id="textureEditor" aria-labelledby="textureTitle">
+  <form id="textureForm">
+    <div class="dialog-head"><h2 id="textureTitle"></h2><button id="closeTextureEditor" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="texture-form">
+      <label id="findTextureLabel" for="findTexture">Найти в имени</label>
+      <input id="findTexture" class="search" maxlength="160">
+      <label id="newTextureLabel" for="newTexture">Заменить на</label>
+      <input id="newTexture" class="search" maxlength="160" autocomplete="off" spellcheck="false">
+      <p id="textureStatus" role="status"></p>
+    </div>
+    <div class="dialog-foot"><span>Папки и расширения сохраняются</span><button class="primary" type="submit">Сохранить</button></div>
+  </form>
+</dialog>
+<dialog id="preview">
+  <div class="dialog-head"><div><h2 id="fileName"></h2><p id="filePath"></p></div><button id="close" aria-label="Закрыть предпросмотр">✕</button></div>
+  <div id="previewBody"></div>
+  <div class="dialog-foot"><span id="details"></span><div class="preview-actions"><button id="renameTexture" hidden>Переименовать</button><button id="removeFile" class="danger" hidden>Удалить из пака</button><button id="saveFile">↓ Скачать файл</button></div></div>
+</dialog>
+<div id="dropHint" hidden>Перетащите ZIP сюда</div>
+</body>
+</html>

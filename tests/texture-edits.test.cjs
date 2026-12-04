@@ -1,0 +1,28 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const JSZip=require('../vendor/zip.js');
+const vm=require('node:vm');
+const context=vm.createContext({Map});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../apps/packshelf/web/texture-edits.js'),'utf8'),context);
+test('texture edits preserve pixels, animation and model references',async()=>{
+const source=new JSZip();
+const original='assets/example/textures/block/brick.png';
+const changed='assets/example/textures/block/tile.png';
+source.file(original,Uint8Array.of(12,55,67));
+source.file(original+'.mcmeta','{"animation":{}}');
+source.file('assets/example/models/block/test.json','{"parent":"example:block/brick","textures":{"all":"example:block/brick"}}');
+const archived=await JSZip.loadAsync(await source.generateAsync({type:'uint8array',compression:'DEFLATE'}));
+await vm.runInContext('applyTextureMoves',context)(archived,new Map([[original,changed]]));
+assert.equal(archived.file(original),null);
+const reload=await JSZip.loadAsync(await archived.generateAsync({type:'uint8array'}));
+assert.deepEqual([...await reload.file(changed).async('uint8array')],[12,55,67]);
+assert.ok(reload.file(changed+'.mcmeta'));
+const model=JSON.parse(await reload.file('assets/example/models/block/test.json').async('string'));
+assert.equal(model.textures.all,'example:block/tile');
+assert.equal(model.parent,'example:block/brick');
+vm.runInContext('removeArchiveFile',context)(reload,changed);
+assert.equal(reload.file(changed),null);
+assert.equal(reload.file(changed+'.mcmeta'),null);
+});

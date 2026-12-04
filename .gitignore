@@ -1,0 +1,11 @@
+/target/
+/local/
+/dist/
+*.jar
+*.zip
+*.exe
+*.dll
+*.pdb
+.env*
+.DS_Store
+Thumbs.db
